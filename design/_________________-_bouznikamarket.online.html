@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>bouznikamarket.online - لوحة تحكم التاجر</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- FontAwesome for comprehensive dashboard iconography -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts: Cairo (Arabic) & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            },
+            accent: {
+              500: '#d946ef',
+              600: '#c026d3',
+              700: '#a21caf'
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-typography">
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-latin {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+<style data-purpose="custom-scrollbars">
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="min-h-screen bg-slate-100 flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+<!-- BEGIN: MainHeader -->
+<header class="bg-[#111827] text-white border-b border-gray-800 sticky top-0 z-40" data-purpose="top-navigation">
+<div class="px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+<!-- Right Section: Logo & Quick Store Identity (RTL First) -->
+<div class="flex items-center gap-4">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-900/30 group-hover:scale-105 transition-transform duration-200">
+<i class="fa-solid fa-store text-lg"></i>
+</div>
+<div class="flex flex-col">
+<span class="font-extrabold text-base tracking-tight text-white flex items-center gap-1.5 font-latin">
+              bouznika<span class="text-brand-400">market</span><span class="text-xs px-1.5 py-0.5 rounded bg-brand-900/80 text-brand-300 border border-brand-700/50">.online</span>
+</span>
+<span class="text-[11px] text-gray-400 font-medium">سوق بوزنيقة الرقمي • تاجر</span>
+</div>
+</a>
+<!-- Store URL badge & Live Preview Pill -->
+<div class="hidden xl:flex items-center gap-2 bg-gray-800/80 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-300">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-gray-400">متجرك:</span>
+<span class="font-latin text-emerald-400 font-semibold" id="store-domain-text">bouznikamarket.online/lumibeauty</span>
+<button class="p-1 hover:text-white text-gray-400 transition" id="copy-url-btn" onclick="navigator.clipboard.writeText('https://bouznikamarket.online/lumibeauty'); showToast('تم نسخ رابط المتجر بنجاح!');" title="نسخ الرابط">
+<i class="fa-regular fa-clone"></i>
+</button>
+<a class="text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-0.5 rounded flex items-center gap-1 transition" href="#" target="_blank">
+<span>زيارة</span>
+<i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+</a>
+</div>
+</div>
+<!-- Center / Left Section: Financial Status, Notifications & Store Switcher Button -->
+<div class="flex items-center gap-3 sm:gap-6">
+<!-- Financial Badges (Balances) -->
+<div class="hidden md:flex items-center gap-4 text-xs font-medium border-l border-gray-800 pl-4">
+<!-- Current Balance -->
+<div class="flex flex-col items-end">
+<span class="text-gray-400 text-[11px]">الرصيد المتاح</span>
+<div class="flex items-center gap-1 text-emerald-400 font-bold font-latin">
+<span>250.00 MAD</span>
+<span class="text-[10px] text-gray-400 font-normal">($25.00)</span>
+</div>
+</div>
+<!-- Outstanding / Due Balance -->
+<div class="flex flex-col items-end">
+<span class="text-gray-400 text-[11px]">مستحق الدفع</span>
+<div class="text-rose-400 font-bold font-latin">0.00 MAD</div>
+</div>
+<!-- Recharge Button -->
+<button class="bg-brand-600 hover:bg-brand-500 text-white text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition font-semibold">
+<i class="fa-solid fa-wallet text-[11px]"></i>
+<span>شحن</span>
+</button>
+</div>
+<!-- Notification Bell Trigger -->
+<button class="relative p-2 text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition" id="toggle-notifications-btn" title="التنبيهات">
+<i class="fa-regular fa-bell text-lg"></i>
+<span class="absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-gray-900"></span>
+</button>
+<!-- Current Store Switcher Trigger Button -->
+<div class="relative">
+<button aria-expanded="false" class="flex items-center gap-2.5 bg-gray-800/90 hover:bg-gray-700/80 px-3 py-1.5 rounded-xl border border-gray-700 transition" data-purpose="dropdown-toggle" id="store-switcher-trigger">
+<div class="w-8 h-8 rounded-lg bg-pink-600 flex items-center justify-center font-bold text-white shadow-sm font-latin text-sm">
+              L
+            </div>
+<div class="text-right hidden sm:block">
+<div class="text-xs font-bold text-white flex items-center gap-1.5">
+<span class="font-latin">LumiBeauty</span>
+<span class="bg-emerald-500/20 text-emerald-300 text-[10px] px-1.5 py-0.2 rounded font-medium border border-emerald-500/30">نشط</span>
+</div>
+<div class="text-[10px] text-gray-400">بوزنيقة • مستحضرات</div>
+</div>
+<i class="fa-solid fa-chevron-down text-xs text-gray-400 mr-1"></i>
+</button>
+<!-- Store Switcher Popover / Modal (From Reference 2 Image 3) -->
+<div class="hidden absolute left-0 mt-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 z-50 text-gray-800 overflow-hidden" data-purpose="store-switcher-dropdown" id="store-switcher-modal">
+<!-- Switcher Tabs Header -->
+<div class="p-3 bg-slate-50 border-b border-gray-100 flex items-center justify-between">
+<div class="flex items-center gap-4 w-full">
+<button class="flex-1 py-1.5 text-center text-sm font-bold text-brand-700 border-b-2 border-brand-600 flex items-center justify-center gap-1.5">
+<i class="fa-solid fa-store text-xs"></i>
+<span>المتاجر</span>
+</button>
+<button class="flex-1 py-1.5 text-center text-sm font-semibold text-gray-400 hover:text-gray-700 flex items-center justify-center gap-1.5 transition">
+<i class="fa-solid fa-user-plus text-xs"></i>
+<span>الدعوات</span>
+<span class="bg-gray-200 text-gray-600 text-[10px] px-1.5 py-0.5 rounded-full font-latin">0</span>
+</button>
+</div>
+</div>
+<!-- Stores List Area -->
+<div class="p-3 space-y-2">
+<!-- Active Store Card -->
+<div class="border-2 border-brand-500 bg-brand-50/40 rounded-xl p-3 flex items-center justify-between cursor-pointer hover:bg-brand-50/70 transition">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-pink-600 text-white font-bold flex items-center justify-center text-base shadow-sm font-latin">
+                    L
+                  </div>
+<div>
+<h4 class="font-bold text-sm text-gray-900 font-latin">LumiBeauty</h4>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                      متجر فعال
+                    </span>
+</div>
+</div>
+<div class="text-brand-600">
+<i class="fa-solid fa-circle-check text-lg"></i>
+</div>
+</div>
+<!-- Secondary Inactive / Demo Store -->
+<div class="border border-gray-200 rounded-xl p-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition opacity-80">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-slate-700 text-white font-bold flex items-center justify-center text-base shadow-sm">
+                    ب
+                  </div>
+<div>
+<h4 class="font-bold text-sm text-gray-800">بوزنيقة للإلكترونيات</h4>
+<span class="text-xs text-gray-500 font-latin">bouznikamarket.online/electro</span>
+</div>
+</div>
+<i class="fa-solid fa-arrow-left text-gray-400 text-sm"></i>
+</div>
+<!-- Collapsible for inactive stores -->
+<div class="pt-1 text-center">
+<button class="text-xs text-gray-500 hover:text-gray-800 font-medium inline-flex items-center gap-1">
+<span>إظهار المتاجر غير المفعلة</span>
+<i class="fa-solid fa-chevron-down text-[10px]"></i>
+</button>
+</div>
+<!-- Add New Store Action Button -->
+<button class="w-full mt-2 py-2.5 bg-gray-900 hover:bg-gray-800 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+<i class="fa-solid fa-plus text-xs"></i>
+<span>إضافة متجر جديد على بوزنيقة ماركت</span>
+</button>
+</div>
+<!-- User Account Profile Drawer / Footer (Referencing Image 3) -->
+<div class="p-3 border-t border-gray-200 bg-gray-50 space-y-1">
+<div class="flex items-center justify-between px-2 py-1.5 text-sm font-bold text-gray-700">
+<span class="font-latin">ANAS (التاجر المعتمد)</span>
+<i class="fa-regular fa-circle-user text-gray-400 text-base"></i>
+</div>
+<a class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white text-xs font-semibold text-gray-700 transition" href="#settings">
+<span class="flex items-center gap-2">
+<i class="fa-solid fa-gear text-gray-400 text-xs"></i>
+<span>إدارة الحساب</span>
+</span>
+</a>
+<div class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white text-xs font-semibold text-gray-700 transition">
+<span class="flex items-center gap-2">
+<i class="fa-solid fa-globe text-gray-400 text-xs"></i>
+<span>تغيير اللغة</span>
+</span>
+<span class="text-gray-500 text-[11px] font-bold">العربية (MA)</span>
+</div>
+<button class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-rose-50 text-xs font-semibold text-rose-600 transition">
+<span class="flex items-center gap-2">
+<i class="fa-solid fa-arrow-right-from-bracket text-rose-500 text-xs"></i>
+<span>تسجيل الخروج</span>
+</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainAppLayout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- BEGIN: SidebarNav (Right Side in RTL) -->
+<aside class="w-64 bg-white border-l border-gray-200 hidden lg:flex flex-col justify-between shrink-0 select-none shadow-sm" data-purpose="sidebar-navigation">
+<!-- Navigation Links -->
+<nav class="p-3 space-y-1 overflow-y-auto">
+<!-- Dashboard Link (Active) -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#"><div class="flex items-center gap-3"><i class="fa-solid fa-chart-pie text-gray-400 text-base"></i><span>لوحة التحكم</span></div></a>
+<!-- Orders Link -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#orders">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-bag-shopping text-gray-400 text-base"></i>
+<span>الطلبيات</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">4 جديدة</span>
+</a>
+<!-- Products -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#products">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-boxes-stacked text-gray-400 text-base"></i>
+<span>المنتجات والمخزون</span>
+</div>
+<i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
+</a>
+<!-- Up Sells & Marketing -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#marketing">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-bolt text-gray-400 text-base"></i>
+<span>العروض والـ Up Sells</span>
+</div>
+<span class="text-[10px] bg-pink-100 text-pink-700 px-1.5 py-0.5 rounded font-bold">نشط</span>
+</a>
+<!-- Coupons -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#coupons">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-ticket text-gray-400 text-base"></i>
+<span>الكوبونات والخصومات</span>
+</div>
+</a>
+<!-- Customers -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#customers">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-users text-gray-400 text-base"></i>
+<span>قاعدة العملاء</span>
+</div>
+</a>
+<!-- Store Customization -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#store-design">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-sliders text-gray-400 text-base"></i>
+<span>تخصيص واجهة المتجر</span>
+</div>
+<i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
+</a>
+<!-- Analytics -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#analytics">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-chart-line text-gray-400 text-base"></i>
+<span>إحصائيات وتقارير</span>
+</div>
+</a>
+<!-- Invoices & Billing -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 font-semibold text-sm transition" href="#billing">
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-file-invoice-dollar text-gray-400 text-base"></i>
+<span>الفواتير والعمولات</span>
+</div>
+</a>
+<!-- Integrations (WhatsApp, Pixels) -->
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-50 text-brand-800 font-bold text-sm border-r-4 border-brand-600 shadow-sm transition" href="#apps"><div class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i><span>بوت واتساب الذكي</span></div><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span></a>
+</nav>
+<!-- Sidebar Bottom Assistance Widget -->
+<div class="p-3 border-t border-gray-100 bg-slate-50/70">
+<div class="bg-white rounded-xl p-3 border border-gray-200/80 shadow-sm text-right space-y-2">
+<div class="flex items-center gap-2 text-xs font-bold text-gray-800">
+<i class="fa-solid fa-headset text-brand-600"></i>
+<span>دعم تجار بوزنيقة</span>
+</div>
+<p class="text-[11px] text-gray-500 leading-relaxed">فريقنا متواجد 7/7 لمساعدتك في زيادة مبيعاتك المحلية والوطنية.</p>
+<a class="block w-full text-center py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-xs font-bold transition" href="https://wa.me/212600000000" target="_blank">
+            محادثة فورية مع المستشار
+          </a>
+</div>
+</div>
+</aside>
+<!-- END: SidebarNav -->
+<!-- BEGIN: MainContentArea -->
+<main class="flex-1 overflow-y-auto p-4 lg:p-6 space-y-6" data-purpose="merchant-dashboard-body"><section class="bg-white rounded-2xl p-5 lg:p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4"><div><div class="flex items-center gap-2.5"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-brands fa-whatsapp"></i></div><h1 class="text-xl lg:text-2xl font-extrabold text-gray-900 tracking-tight">بوت واتساب الذكي للمتاجر والخدمات 🤖💬</h1></div><p class="text-sm text-gray-500 mt-2 max-w-2xl leading-relaxed">اربط رقم هاتفك فقط، وسيقوم البوت بالرد التلقائي على رسائل الزبناء، تحليل الطلبات، ترتيب الطلبيات، أخذ المواعيد، ومتابعة العملاء على مدار الساعة.</p></div><div class="flex items-center gap-3 bg-emerald-50/70 px-4 py-2.5 rounded-xl border border-emerald-200 shrink-0"><span class="text-xs font-bold text-emerald-900">حالة البوت: متصل ويعمل تلقائياً 🟢</span><label class="relative inline-flex items-center cursor-pointer"><input checked="" class="sr-only peer" type="checkbox"/><div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div></label></div></section><section class="bg-white rounded-2xl p-5 lg:p-6 border border-gray-200 shadow-sm space-y-4"><div class="flex flex-col md:flex-row md:items-center justify-between gap-3"><div><h2 class="text-base font-bold text-gray-900">الربط السريع برقم الهاتف فقط</h2><p class="text-xs text-gray-500 mt-0.5">أدخل رقم الواتساب الخاص بمتجرك لتفعيل الذكاء الاصطناعي فوراً دون تعقيدات تقنية.</p></div><span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>تم الربط بنجاح عبر رقم المتجر • استجابة فورية &lt; 3 ثوانٍ</span></div><div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"><div class="relative flex-1"><span class="absolute inset-y-0 right-3 flex items-center text-gray-400"><i class="fa-brands fa-whatsapp text-lg text-emerald-500"></i></span><input class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-gray-300 text-sm font-latin text-left focus:border-emerald-500 focus:ring-emerald-500" dir="ltr" placeholder="+212612345678" type="tel" value="+212612345678"/></div><button class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-sm shrink-0" onclick="showToast('تم ربط وتفعيل البوت برقم الهاتف بنجاح!')"><i class="fa-solid fa-bolt"></i><span>ربط وتفعيل البوت برقم الهاتف الآن</span></button></div></section><section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:border-emerald-300 transition"><div class="flex items-start justify-between"><div><span class="text-xs font-semibold text-gray-500">الرد التلقائي وتحليل الرسائل</span><div class="mt-2 flex items-baseline gap-1.5"><span class="text-3xl font-extrabold text-gray-900 font-latin">142</span><span class="text-xs font-bold text-gray-500">رسالة</span></div></div><div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg"><i class="fa-solid fa-comments"></i></div></div><p class="mt-3 pt-3 border-t border-gray-100 text-xs text-emerald-600 font-semibold">محللة ومجاب عليها اليوم</p></div><div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:border-pink-300 transition"><div class="flex items-start justify-between"><div><span class="text-xs font-semibold text-gray-500">ترتيب الطلبيات تلقائياً</span><div class="mt-2 flex items-baseline gap-1.5"><span class="text-3xl font-extrabold text-gray-900 font-latin">18</span><span class="text-xs font-bold text-gray-500">طلبية</span></div></div><div class="w-11 h-11 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-lg"><i class="fa-solid fa-bag-shopping"></i></div></div><p class="mt-3 pt-3 border-t border-gray-100 text-xs text-pink-600 font-semibold">مسجلة ومنظمة في النظام</p></div><div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:border-purple-300 transition"><div class="flex items-start justify-between"><div><span class="text-xs font-semibold text-gray-500">أخذ وحجز المواعيد</span><div class="mt-2 flex items-baseline gap-1.5"><span class="text-3xl font-extrabold text-gray-900 font-latin">9</span><span class="text-xs font-bold text-gray-500">مواعيد</span></div></div><div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg"><i class="fa-regular fa-calendar-check"></i></div></div><p class="mt-3 pt-3 border-t border-gray-100 text-xs text-purple-600 font-semibold">مؤكدة في الجدول</p></div><div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm hover:border-amber-300 transition"><div class="flex items-start justify-between"><div><span class="text-xs font-semibold text-gray-500">إدخال المعلومات ومتابعة الزبناء</span><div class="mt-2 flex items-baseline gap-1.5"><span class="text-3xl font-extrabold text-gray-900 font-latin">24</span><span class="text-xs font-bold text-gray-500">عميل</span></div></div><div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg"><i class="fa-solid fa-users"></i></div></div><p class="mt-3 pt-3 border-t border-gray-100 text-xs text-amber-800 font-semibold">قيد المتابعة التلقائية</p></div></section><section class="bg-white rounded-2xl p-5 lg:p-6 border border-gray-200 shadow-sm space-y-4"><div class="flex items-center justify-between border-b border-gray-100 pb-3"><div><h2 class="text-base font-bold text-gray-900">إعدادات سلوك البوت</h2><p class="text-xs text-gray-500">تحكم في المهام التلقائية التي ينفذها البوت نيابة عنك</p></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div class="flex items-center justify-between p-4 rounded-xl bg-gray-50 border border-gray-200/80"><div class="pl-3"><h3 class="text-xs font-bold text-gray-900">تحليل رسالة الزبون والرد الذكي</h3><p class="text-[11px] text-gray-500 mt-1">تحليل رسالة الزبون وإرسال رد ذكي لنفس الرقم تلقائياً.</p></div><label class="relative inline-flex items-center cursor-pointer shrink-0"><input checked="" class="sr-only peer" type="checkbox"/><div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div></label></div><div class="flex items-center justify-between p-4 rounded-xl bg-gray-50 border border-gray-200/80"><div class="pl-3"><h3 class="text-xs font-bold text-gray-900">استخراج وترتيب الطلبيات</h3><p class="text-[11px] text-gray-500 mt-1">استخراج معلومات الطلبية (الاسم، العنوان، المنتج، الكمية) وترتيبها في جدول الطلبيات.</p></div><label class="relative inline-flex items-center cursor-pointer shrink-0"><input checked="" class="sr-only peer" type="checkbox"/><div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div></label></div><div class="flex items-center justify-between p-4 rounded-xl bg-gray-50 border border-gray-200/80"><div class="pl-3"><h3 class="text-xs font-bold text-gray-900">حجز المواعيد والتذكير</h3><p class="text-[11px] text-gray-500 mt-1">حجز المواعيد وإرسال تذكير تلقائي للزبون.</p></div><label class="relative inline-flex items-center cursor-pointer shrink-0"><input checked="" class="sr-only peer" type="checkbox"/><div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div></label></div><div class="flex items-center justify-between p-4 rounded-xl bg-gray-50 border border-gray-200/80"><div class="pl-3"><h3 class="text-xs font-bold text-gray-900">متابعة الزبناء التلقائية</h3><p class="text-[11px] text-gray-500 mt-1">متابعة الزبناء بعد الشراء أو الاستفسار.</p></div><label class="relative inline-flex items-center cursor-pointer shrink-0"><input checked="" class="sr-only peer" type="checkbox"/><div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div></label></div></div></section><section class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="bg-white rounded-2xl p-5 lg:p-6 border border-gray-200 shadow-sm space-y-4"><div class="flex items-center justify-between border-b border-gray-100 pb-3"><h2 class="text-base font-bold text-gray-900">معاينة حية لمحادثة البوت</h2><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">محاكاة مباشرة</span></div><div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-gray-200/80"><div class="flex flex-col items-start"><span class="text-[10px] text-gray-400 mb-1">الزبون (212661234567+) • 14:22</span><div class="bg-white border border-gray-200 text-gray-800 text-xs p-3 rounded-xl max-w-xs shadow-sm">السلام عليكم، بغيت نطلب 2 من سيروم فيتامين C، الاسم سارة العلمي، العنوان حي الرياض بوزنيقة.</div></div><div class="flex flex-col items-end"><span class="text-[10px] text-emerald-600 font-bold mb-1">بوت واتساب الذكي 🤖 • رد فوري (1.4 ث)</span><div class="bg-emerald-600 text-white text-xs p-3 rounded-xl max-w-sm shadow-sm leading-relaxed">وعليكم السلام أختي سارة! تم تسجيل طلبيتك بنجاح (2 × سيروم فيتامين C) للتوصيل إلى حي الرياض، بوزنيقة. سيتواصل معك الموزع قريباً لتأكيد وقت التسليم.</div></div><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-[11px] text-emerald-900 flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i><span><strong>تحليل البوت:</strong> تم استخراج الطلبية #1042 وإضافتها تلقائياً إلى جدول الطلبيات.</span></div></div></div><div class="bg-white rounded-2xl p-5 lg:p-6 border border-gray-200 shadow-sm space-y-4"><div class="flex items-center justify-between border-b border-gray-100 pb-3"><h2 class="text-base font-bold text-gray-900">سجل أحدث العمليات التلقائية</h2><span class="text-xs font-bold text-brand-600">تحديث فوري</span></div><div class="overflow-x-auto"><table class="w-full text-right text-xs"><thead><tr class="border-b border-gray-200 text-gray-500"><th class="pb-2.5 font-semibold">الزبون</th><th class="pb-2.5 font-semibold">النوع</th><th class="pb-2.5 font-semibold">التفاصيل</th><th class="pb-2.5 font-semibold">الحالة</th></tr></thead><tbody class="divide-y divide-gray-100"><tr><td class="py-3 font-bold text-gray-800">سارة العلمي</td><td class="py-3"><span class="px-2 py-0.5 rounded bg-pink-50 text-pink-700 font-bold text-[11px]">طلبية</span></td><td class="py-3 text-gray-600">2 × سيروم فيتامين C</td><td class="py-3"><span class="text-emerald-600 font-bold">مسجلة</span></td></tr><tr><td class="py-3 font-bold text-gray-800">كريم المنصوري</td><td class="py-3"><span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-bold text-[11px]">موعد</span></td><td class="py-3 text-gray-600">استشارة عناية بالبشرة • 16:00</td><td class="py-3"><span class="text-emerald-600 font-bold">مؤكد</span></td></tr><tr><td class="py-3 font-bold text-gray-800">نادية بنعلي</td><td class="py-3"><span class="px-2 py-0.5 rounded bg-pink-50 text-pink-700 font-bold text-[11px]">طلبية</span></td><td class="py-3 text-gray-600">1 × كريم مرطب ليلي</td><td class="py-3"><span class="text-amber-800 font-bold">قيد المتابعة</span></td></tr></tbody></table></div></div></section></main>
+<!-- END: MainContentArea -->
+<!-- BEGIN: NotificationSlideDrawer (Referencing Image 2 left drawer "الإشعارات") -->
+<div class="w-80 bg-white border-r border-gray-200 flex flex-col shrink-0 transition-all duration-300 shadow-xl hidden lg:flex" data-purpose="notifications-panel" id="notification-drawer">
+<!-- Drawer Header -->
+<div class="p-4 border-b border-gray-200 flex items-center justify-between">
+<div class="flex items-center gap-2 font-bold text-base text-gray-900">
+<i class="fa-regular fa-bell text-pink-600"></i>
+<span>الإشعارات</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg" title="تحديد الكل كمقروء">
+<i class="fa-solid fa-check-double text-xs"></i>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg" id="close-drawer-btn" title="إخفاء">
+<i class="fa-solid fa-xmark text-sm"></i>
+</button>
+</div>
+</div>
+<!-- Notification Filter Tabs (Referencing "الكل / غير المقروءة" in Image 2) -->
+<div class="flex items-center border-b border-gray-200 px-4">
+<button class="py-2.5 px-4 text-xs font-bold text-pink-600 border-b-2 border-pink-600" id="tab-all">
+          الكل
+        </button>
+<button class="py-2.5 px-4 text-xs font-semibold text-gray-500 hover:text-gray-800" id="tab-unread">
+          غير المقروءة
+        </button>
+</div>
+<!-- Drawer Content: Notifications List / Empty State (Image 2: "لا شيء هنا") -->
+<div class="flex-1 p-6 flex flex-col items-center justify-center text-center space-y-3">
+<div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-gray-300 text-2xl">
+<i class="fa-regular fa-bell-slash"></i>
+</div>
+<h5 class="text-sm font-bold text-gray-600">لا شيء هنا</h5>
+<p class="text-xs text-gray-400 max-w-xs leading-relaxed">
+          ستظهر هنا تنبيهات الطلبات الجديدة، التحويلات المالية، وتحديثات سوق بوزنيقة.
+        </p>
+</div>
+<!-- Drawer Footer Action -->
+<div class="p-3 border-t border-gray-100 bg-gray-50 text-center">
+<a class="text-xs text-gray-500 hover:text-gray-900 font-medium" href="#notification-settings">
+          إعدادات تنبيهات الرسائل القصيرة وواتساب
+        </a>
+</div>
+</div>
+<!-- END: NotificationSlideDrawer -->
+</div>
+<!-- END: MainAppLayout -->
+<!-- BEGIN: ToastNotification -->
+<div class="fixed bottom-5 left-5 z-50 bg-gray-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300" data-purpose="toast-feedback" id="toast-banner">
+<i class="fa-solid fa-circle-check text-emerald-400"></i>
+<span class="text-xs font-bold" id="toast-message">تم الإجراء بنجاح</span>
+</div>
+<!-- END: ToastNotification -->
+<!-- BEGIN: ClientInteractions -->
+<script data-purpose="ui-interactions">
+    // Toggle Store Switcher Popover
+    const storeSwitcherTrigger = document.getElementById('store-switcher-trigger');
+    const storeSwitcherModal = document.getElementById('store-switcher-modal');
+
+    storeSwitcherTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      storeSwitcherModal.classList.toggle('hidden');
+    });
+
+    // Close switcher modal if clicked outside
+    document.addEventListener('click', (e) => {
+      if (!storeSwitcherModal.contains(e.target) && !storeSwitcherTrigger.contains(e.target)) {
+        storeSwitcherModal.classList.add('hidden');
+      }
+    });
+
+    // Toggle Notifications Drawer
+    const notifBtn = document.getElementById('toggle-notifications-btn');
+    const notifDrawer = document.getElementById('notification-drawer');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+
+    if (notifBtn && notifDrawer) {
+      notifBtn.addEventListener('click', () => {
+        notifDrawer.classList.toggle('hidden');
+      });
+    }
+
+    if (closeDrawerBtn && notifDrawer) {
+      closeDrawerBtn.addEventListener('click', () => {
+        notifDrawer.classList.add('hidden');
+      });
+    }
+
+    // Toast Utility
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+<!-- END: ClientInteractions -->
+</body></html>
